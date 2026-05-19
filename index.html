@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omnicheck Web Client</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>OMNICHECK</h1>
+            <p class="subtitle">Terminal Unificada de Asistencia</p>
+            <div id="user-badge" class="badge hidden">
+                <span id="badge-info"></span>
+                <button id="btn-logout" class="btn-secondary">Salir</button>
+            </div>
+        </header>
+
+        <div id="alert-container" class="alert hidden"></div>
+
+        <main id="view-login" class="card">
+            <h2>Acceso al Sistema</h2>
+            <p>Ingrese su identificador de colaborador para comenzar.</p>
+            <form id="form-login" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label for="login-id">ID de Usuario</label>
+                    <input type="text" id="login-id" placeholder="Ej. 5520" required>
+                </div>
+                <button type="submit" id="btn-login" class="btn-primary">Ingresar</button>
+            </form>
+        </main>
+
+        <main id="view-employee" class="view hidden">
+            <div class="card text-center">
+                <h2>Control de Asistencia</h2>
+                <p>Seleccione la acción correspondiente a su jornada actual.</p>
+                <div class="grid-buttons">
+                    <button id="btn-clock-in" class="btn-success size-lg">Registrar Entrada</button>
+                    <button id="btn-clock-out" class="btn-danger size-lg">Registrar Salida</button>
+                </div>
+            </div>
+        </main>
+
+        <main id="view-supervisor" class="view hidden">
+            
+            <section class="dashboard-grid">
+                <div class="card metric-card">
+                    <h3>Personal Activo en Planta</h3>
+                    <div id="metric-active-count" class="metric-number">0</div>
+                    <p>Sesiones activas en tiempo real</p>
+                </div>
+                
+                <div class="card table-card">
+                    <h3>Listado de Presencia Activa</h3>
+                    <div class="table-responsive">
+                        <table id="table-active-staff">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Hora de Entrada</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-grid">
+                
+                <div class="card">
+                    <h3 id="form-staff-title">Agregar Nuevo Colaborador</h3>
+                    <form id="form-staff" onsubmit="event.preventDefault();">
+                        <input type="hidden" id="staff-edit-mode" value="false">
+                        <div class="form-group">
+                            <label for="staff-id">ID de Usuario</label>
+                            <input type="text" id="staff-id" placeholder="Ej. 2020" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="staff-name">Nombre Completo</label>
+                            <input type="text" id="staff-name" placeholder="Ej. Juan Pérez" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="staff-role">Rol asignado</label>
+                            <select id="staff-role">
+                                <option value="Employee">Employee</option>
+                                <option value="Supervisor">Supervisor</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" id="btn-save-staff" class="btn-primary">Guardar Colaborador</button>
+                            <button type="button" id="btn-cancel-edit" class="btn-secondary hidden">Cancelar Edición</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Catálogo General de Personal</h3>
+                    <div class="table-responsive">
+                        <table id="table-all-staff">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Rol</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
